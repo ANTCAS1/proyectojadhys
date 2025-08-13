@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Gestión de Planillas</h2>
+
+<div class="form-container">
+    <h3>Generar Nueva Planilla</h3>
+    <form method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="empleado_id">Empleado:</label>
+                <select id="empleado_id" name="empleado_id" required>
+                    <option value="">Seleccione un empleado</option>
+                    {% for empleado in empleados %}
+                    <option value="{{ empleado['id'] }}">{{ empleado['nombre'] }} {{ empleado['apellido'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="mes">Mes:</label>
+                <select id="mes" name="mes" required>
+                    <option value="Enero">Enero</option>
+                    <option value="Febrero">Febrero</option>
+                    <!-- Agrega todos los meses -->
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="año">Año:</label>
+                <input type="number" id="año" name="año" min="2020" max="2030" 
+                       value="{{ datetime.datetime.now().year }}" required>
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="horas_extras">Horas Extras:</label>
+                <input type="number" step="0.5" id="horas_extras" name="horas_extras" value="0">
+            </div>
+            <div class="form-group">
+                <label for="bonos">Bonos:</label>
+                <input type="number" step="0.01" id="bonos" name="bonos" value="0">
+            </div>
+            <div class="form-group">
+                <label for="deducciones">Deducciones:</label>
+                <input type="number" step="0.01" id="deducciones" name="deducciones" value="0">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn">Generar Planilla</button>
+    </form>
+</div>
+
+<div class="table-container">
+    <h3>Historial de Planillas</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Empleado</th>
+                <th>Periodo</th>
+                <th>Salario Neto</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for planilla in planillas %}
+            <tr>
+                <td>{{ planilla['id'] }}</td>
+                <td>{{ planilla['nombre'] }} {{ planilla['apellido'] }}</td>
+                <td>{{ planilla['mes'] }} {{ planilla['año'] }}</td>
+                <td>${{ "{:,.2f}".format(planilla['salario_neto']) }}</td>
+                <td>{{ planilla['fecha_creacion'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

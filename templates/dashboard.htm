@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Panel de Control</h2>
+
+<div class="stats-container">
+    <div class="stat-card">
+        <h3>Empleados</h3>
+        <p>{{ total_empleados }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Planillas</h3>
+        <p>{{ total_planillas }}</p>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <a href="{{ url_for('empleados') }}" class="btn">Gestionar Empleados</a>
+    <a href="{{ url_for('planillas') }}" class="btn">Generar Planillas</a>
+</div>
+{% endblock %}
